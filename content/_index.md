@@ -19,16 +19,15 @@ chapter: false
 
 &emsp; **Major:** Artificial Intelligence
 
-&emsp; **Class:** 
+&emsp; **Class:** FCAJ - FPT - Season 4
 
 &emsp; **Internship company:** Amazon Web Services Vietnam Company Limited
 
 &emsp; **Internship position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship period:** From [dd/mm/yyyy] to [dd/mm/yyyy]
+&emsp; **Internship period:** From 14/09/2026 to 14/12/2026
 
-<!-- Put your photo at static/images/avatar.png, then remove the comment marks below -->
-![Profile picture](/images/avatar.png)
+<img src="/images/avatar.png" alt="Profile picture" width="220">
 
 ### Report Contents
 

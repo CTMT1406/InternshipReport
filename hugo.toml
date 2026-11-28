@@ -10,7 +10,7 @@ home = ["HTML", "RSS", "JSON"]   # JSON để ô tìm kiếm hoạt động
 [params]
   themeVariant = "workshop"      # màu theo template FCAJ (static/css/theme-workshop.css)
   author = "Chau Tran Manh Tien"
-  editURL = "https://github.com/CTMT1406/InternshipReport/edit/main/content/"
+  editURL = ""
   showVisitedLinks = true
   disableNextPrev = false
   disableLandingPageButton = true   # ẩn nút Home ở sidebar (giống template FCAJ); bấm logo để về trang chủ
@@ -21,9 +21,9 @@ home = ["HTML", "RSS", "JSON"]   # JSON để ô tìm kiếm hoạt động
   languageName = "English"
 
   [[languages.en.menu.shortcuts]]
-    name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
-    identifier = "aws-study-group-blog"
-    url = "https://awsstudygroup.com"
+    name = "<i class='fab fa-aws'></i> AWS FCAJ"
+    identifier = "aws-fcaj"
+    url = "https://awsfcaj.com/"
     weight = 10
   [[languages.en.menu.shortcuts]]
     name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
@@ -36,9 +36,9 @@ home = ["HTML", "RSS", "JSON"]   # JSON để ô tìm kiếm hoạt động
   languageName = "Tiếng Việt"
 
   [[languages.vi.menu.shortcuts]]
-    name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
-    identifier = "aws-study-group-blog"
-    url = "https://awsstudygroup.com"
+    name = "<i class='fab fa-aws'></i> AWS FCAJ"
+    identifier = "aws-fcaj"
+    url = "https://awsfcaj.com/"
     weight = 10
   [[languages.vi.menu.shortcuts]]
     name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"

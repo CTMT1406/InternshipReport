@@ -19,16 +19,15 @@ chapter: false
 
 &emsp; **Ngành:** Trí tuệ nhân tạo
 
-&emsp; **Lớp:** [...]
+&emsp; **Lớp:** FCAJ - FPT - Season 4
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Việt Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày [dd/mm/yyyy] đến ngày [dd/mm/yyyy]
+&emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
-<!-- Đặt ảnh của bạn ở static/images/avatar.png rồi bỏ dấu comment ở dòng dưới -->
-![Ảnh đại diện](/images/avatar.png)
+<img src="/images/avatar.png" alt="Ảnh đại diện" width="220">
 
 ### Nội dung báo cáo
 

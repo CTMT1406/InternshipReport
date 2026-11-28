@@ -1,83 +1,194 @@
 ---
-title: "Bản đề xuất"
-date: 2026-11-03
+title: "Proposal"
+date: "2026-10-21"
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# [Tên dự án]
+# CPAWS - Nền tảng dự đoán giá vàng, bạc, dầu thô kèm chatbot giải thích trên AWS
+*(Xem dự đoán giá tuần tới theo USD và VND, và hỏi AI vì sao giá có thể tăng hay giảm)*
 
-### 1. Tóm tắt
+---
 
-[Một đoạn: vấn đề, giải pháp và kết quả mong đợi.]
+## 1. Tóm tắt chung
 
-### 2. Mục tiêu và phạm vi
+Chúng tôi là nhóm **CPAWS** gồm 5 sinh viên thực tập trong chương trình AWS First Cloud AI Journey (AWS-FCAJ). Nhóm xây dựng một nền tảng web dự đoán giá **vàng, bạc, dầu Brent và dầu WTI** trong **1-7 ngày tới**, hiển thị theo hai đơn vị tiền tệ **USD và VND**, kèm **chatbot** giải thích vì sao giá có thể tăng hay giảm dựa trên số liệu của mô hình và tin tức có trích nguồn.
 
-**Mục tiêu:**
+| Thành viên | Vai trò |
+|---|---|
+| Trịnh Tiến Khải | Research Lead - mô hình dự báo chính, hàm tạo đặc trưng, code Lambda dự đoán |
+| Nguyễn Tiến Long | Modeling & Evaluation - mốc so sánh, DLinear, đánh giá độ chính xác |
+| Phan Tấn Phước | News & Chatbot - gắn nhãn tin tức, chatbot |
+| Châu Trần Mạnh Tiến | Platform - CDK, Lambda, Step Functions, web |
+| Huỳnh Ngọc Tuấn | Data & Security Lead - IAM, API Gateway, Cognito, DynamoDB, chi phí |
 
-* [Đầu ra cụ thể, ví dụ REST API / dashboard / cảnh báo]
-* **Tiêu chí thành công:** [Đo thành công bằng gì]
+Hệ thống chạy hoàn toàn trên AWS theo kiến trúc **serverless chạy theo lịch**: thu thập dữ liệu hằng ngày, dự đoán theo lô và lưu sẵn kết quả, nên chi phí thấp và nằm trong khoản **khoảng 200 USD credit AWS** của nhóm. Mục tiêu là một **sản phẩm chạy thật**, không phải bài nghiên cứu.
 
-**Trong phạm vi:**
+---
 
-* [...]
+## 2. Về vấn đề giải quyết:
 
-**Ngoài phạm vi:**
+### Vấn đề là gì?
 
-* [...]
+Giá vàng, bạc và dầu biến động mạnh khi có sự kiện lớn như xung đột vũ trang, quyết định lãi suất của ngân hàng trung ương hay quyết định sản lượng của OPEC+. Với Việt Nam, đây là các hàng hóa giao dịch chung với thế giới: giá vàng, bạc trong nước bám theo giá quốc tế, còn giá dầu thô là căn cứ chính để tính giá xăng dầu bán lẻ. Người dùng phổ thông dễ xem giá hiện tại nhưng gặp ba khó khăn:
 
-### 3. Vấn đề
+- **Khó biết sắp tới:** dự báo trên báo chí thường là nhận định định tính, không có con số và không công bố độ chính xác trong quá khứ.
+- **Khó hiểu vì sao:** tin tức nhiều, rời rạc và không gắn với con số cụ thể.
+- **Khó liên hệ với giá trong nước:** giá thế giới tính bằng USD/ounce hay USD/thùng, người dùng khó hình dung mức tác động.
 
-* **Hiện trạng:** [...]
-* **Người dùng:** [Ai dùng hệ thống]
-* **Điểm khó khăn:** [...]
+### Giải pháp
 
-### 4. Kiến trúc giải pháp
+CPAWS dự đoán **phân phối tỷ suất sinh lợi (log return) 1-7 phiên tới** dưới dạng 7 phân vị (5%, 10%, 25%, 50%, 75%, 90%, 95%), rồi quy đổi thành khoảng giá và xác suất tăng để hiển thị. Nhóm không dự đoán thẳng mức giá: giá ngày mai gần như bằng giá hôm nay, nên một mô hình chỉ lặp lại giá hôm nay cũng trông như "chính xác 99%". Dự đoán return buộc mô hình học sự thay đổi thật và cho phép đo độ chính xác trung thực.
 
-<!-- Tự vẽ sơ đồ bằng bộ icon chính thức mới nhất AWS Architecture Icons (draw.io / diagrams.net). Không chấp nhận sơ đồ do GenAI tạo hoàn toàn. -->
-<!-- ![Kiến trúc giải pháp](/images/2-Proposal/architecture.png) -->
+Chatbot trên Amazon Bedrock chỉ lấy con số từ hệ thống qua **tool use**, mọi lý do đều có trích nguồn, và không đưa ra lời khuyên đầu tư.
 
-*Hình 1: [Chú thích]*
+| Nhóm người dùng | Nhu cầu chính |
+|---|---|
+| Người mua vàng tích trữ | Xu hướng tuần tới và khoảng giá dự kiến |
+| Doanh nghiệp vận tải, nhập khẩu, người theo dõi giá năng lượng | Xu hướng giá dầu thế giới, căn cứ chính của giá xăng trong nước |
+| Sinh viên, người quan tâm đến tài chính | Hiểu yếu tố nào đang tác động lên giá |
 
-**Các dịch vụ AWS sử dụng:**
+### Lợi ích và ROI
 
-| Dịch vụ | Mục đích | Lý do chọn |
-| ------- | -------- | ---------- |
-| [...] | [...] | [Chi phí / high availability / serverless hay managed] |
+- **Con số có kiểm chứng:** khoảng dự đoán và độ chính xác lịch sử được công khai, thay vì nhận định định tính.
+- **Giải thích có nguồn:** chatbot gắn mỗi lý do với tin tức hoặc thông cáo chính thức.
+- **Gần gũi người dùng Việt:** quy đổi sang VND theo tỷ giá.
+- **Chi phí thấp:** không có tài nguyên chạy 24/7, ước tính 15-35 USD/tháng.
 
-### 5. Triển khai kỹ thuật
+---
 
-* **Giai đoạn 1:** [...]
-* **Giai đoạn 2:** [...]
+## 3. Kiến trúc giải pháp
 
-### 6. Lộ trình và mốc thời gian
+### Tổng quan
 
-| Tuần | Mốc |
-| ---- | --- |
-| [...] | [...] |
+Hệ thống chạy theo lịch: thu thập hằng ngày, dự đoán theo lô rồi lưu sẵn kết quả. Mỗi thành phần chạy độc lập, nên một nguồn dữ liệu gặp lỗi không làm dừng toàn hệ thống.
 
-### 7. Ước tính chi phí
+![Kiến trúc CPAWS](/images/2-Proposal/CPAWS-architecture.jpg)
 
-<!-- Dùng AWS Pricing Calculator để ước tính và dán link chia sẻ. -->
+### Dịch vụ AWS được sử dụng
 
-**Giả định tải:** [Số request/tháng, dung lượng lưu trữ, băng thông]
+| Lớp | Dịch vụ AWS | Vai trò |
+|---|---|---|
+| Thu thập | Amazon EventBridge Scheduler, AWS Lambda | Gọi nguồn dữ liệu theo lịch hằng ngày |
+| Lưu trữ | Amazon S3 (data lake), Amazon DynamoDB | Dữ liệu thô, đã làm sạch, đặc trưng, mô hình; kết quả dự đoán và độ chính xác |
+| Huấn luyện | AWS Step Functions, Amazon SageMaker AI | Huấn luyện lại, backtest, so sánh champion/challenger |
+| Dự đoán | AWS Lambda (container image trên Amazon ECR) | Chạy mô hình đã đóng băng mỗi ngày |
+| AI hội thoại | Amazon Bedrock (Converse API, tool use, Guardrails) | Giải thích dự đoán, gắn nhãn tin tức |
+| Giao diện | AWS Amplify Hosting, Amazon API Gateway, Amazon Cognito | Web theo tài sản (USD/VND), đăng nhập, giới hạn lượt gọi |
+| Vận hành | Amazon CloudWatch, AWS Budgets, AWS CDK, GitHub Actions | Giám sát, cảnh báo chi phí, hạ tầng dạng code, CI/CD |
 
-| Dịch vụ | Chi phí/tháng (USD) |
-| ------- | ------------------- |
-| [...] | [...] |
-| **Tổng** | **[...]** |
+### Luồng hoạt động
 
-Link Pricing Calculator: [...]
+- **Hằng ngày:** EventBridge Scheduler kích hoạt Lambda thu thập giá và tỷ giá vào S3; khi xong, Lambda dự đoán đọc dữ liệu sạch, chạy mô hình champion và ghi 7 phân vị cho h = 1-7 vào DynamoDB.
+- **Hằng tuần:** huấn luyện mô hình challenger, backtest trên các tuần gần nhất và chỉ thay champion khi challenger tốt hơn.
+- **Khi người dùng hỏi:** chatbot gọi tool để lấy dự đoán, độ chính xác và tin tức liên quan, rồi trả lời kèm trích nguồn.
 
-**Tối ưu chi phí:** [...]
+---
 
-### 8. Đánh giá rủi ro
+## 4. Triển khai Kỹ thuật
 
-| Rủi ro | Mức ảnh hưởng | Khả năng xảy ra | Biện pháp giảm thiểu |
-| ------ | ------------- | --------------- | -------------------- |
-| [...] | [...] | [...] | [...] |
+### Mô hình dự đoán
 
-### 9. Kết quả mong đợi
+| Mô hình | Vai trò |
+|---|---|
+| Naive (return = 0), phân vị thực nghiệm 252 phiên | Mốc so sánh |
+| DLinear | Mô hình học máy đầu tiên của bản MVP, nhẹ, chạy trên CPU |
+| CEEMDAN + DLinear/LSTM | Mô hình chính: CEEMDAN theo cửa sổ trượt tách chuỗi giá thành thành phần xu hướng và dao động ngắn hạn làm đầu vào |
 
-* [...]
+Tín hiệu ngoài giá gồm chỉ số rủi ro địa chính trị (GPR), chỉ số biến động OVX/GVZ, lịch sự kiện (FOMC, báo cáo tồn kho EIA) và thông cáo chính thức của Fed, EIA. Mọi tín hiệu được căn theo **thời điểm công bố** để tránh rò rỉ dữ liệu tương lai.
+
+### Chia dữ liệu và đánh giá
+
+| Giai đoạn | Thời gian |
+|---|---|
+| Khởi động CEEMDAN | 2012-2013 |
+| Huấn luyện | 2014-2018 |
+| Validation (chọn tham số) | 2019 |
+| Kiểm tra (chỉ chạy một lần sau khi khóa tham số) | 2020 -> nay |
+
+- **Chỉ số chính:** pinball skill so với mốc phân vị 252 phiên.
+- **Hiệu chỉnh khoảng dự đoán:** tỷ lệ giá thực rơi vào khoảng 80%, độ rộng khoảng, interval score.
+- **Xác suất tăng:** Brier skill.
+- **So sánh mô hình:** kiểm định Diebold-Mariano.
+- **Không dùng** MAPE hay sai số trên mức giá vì dễ tạo độ chính xác ảo.
+
+### Yêu cầu Kỹ thuật
+
+- **Ngôn ngữ và thư viện:** Python (pandas, NumPy, PyTorch cho huấn luyện, NumPy cho suy luận), React + TypeScript + Vite cho web.
+- **Hạ tầng:** AWS CDK (Python), region ap-southeast-1.
+- **Quy trình:** Làm việc và lưu trữ code và báo cáo trên GitHub; thay đổi IAM/hạ tầng hoặc chatbot hoặc mô hình dự đoán cần thành viên phụ trách từng phần review.
+
+---
+
+## 5. Lịch trình xây dựng kiến trúc
+
+| Giai đoạn | Hoạt động |
+|---|---|
+| Trước xây dựng (09-10/2026) | Học nền tảng AWS, chọn đề tài, viết proposal, chuẩn bị dữ liệu giá từ 2012 |
+| Tuần 1-2 (12-25/10) | Kiến trúc, dữ liệu sạch, target và cách đánh giá, pipeline thu thập |
+| Tuần 3-4 (26/10-08/11) | Mốc so sánh, DLinear MVP, Lambda dự đoán, API và chatbot bản đầu |
+| Tuần 5-6 (09-22/11) | Luồng hằng ngày tự động, tín hiệu tin tức, đánh giá; đóng băng tính năng 22/11 |
+| Tuần 7 (23-29/11) | Ổn định hệ thống, báo cáo cuối kỳ, kiểm tra đánh giá toàn bộ hệ thống |
+| Cuối 11 - đầu 12/2026 | Nộp kiến trúc hệ thống và gửi video demo cho FCAJ |
+
+---
+
+## 6. Ước tính Ngân sách
+
+### Chi phí AWS
+
+| Dịch vụ | Ước tính/tháng |
+|---|---|
+| Lambda, EventBridge Scheduler, Step Functions | < 2 USD |
+| S3, DynamoDB (on-demand), ECR | 1-3 USD |
+| SageMaker AI Training Job (theo lịch, tắt sau khi chạy) | 3-10 USD |
+| Amazon Bedrock (chatbot, gắn nhãn tin) | 5-15 USD |
+| API Gateway, Cognito, Amplify Hosting, CloudWatch | 2-5 USD |
+| **Tổng** | **khoảng 15-35 USD/tháng** |
+
+### Biện pháp Tối ưu hóa Chi phí
+
+- Không dùng endpoint chạy 24/7, NAT Gateway hay OpenSearch Serverless.
+- Dự đoán theo lô bằng Lambda thay vì endpoint suy luận thường trực.
+- Định tuyến chatbot theo luật: câu đơn giản dùng model nhỏ, câu phức tạp mới dùng model lớn hơn; giới hạn `max_tokens` theo loại câu.
+- AWS Budgets cảnh báo ở mức 50 USD/tháng.
+
+### Kiểm soát Ngân sách
+
+- Toàn bộ chi phí nằm trong khoản credit AWS của nhóm (khoảng 200 USD).
+- Mọi tài nguyên mới đều được ước tính chi phí trước khi đề xuất.
+
+---
+
+## 7. Đánh giá Rủi ro
+
+| Rủi ro | Mức | Cách kiểm soát |
+|---|---|---|
+| Rò rỉ dữ liệu tương lai (CEEMDAN toàn chuỗi, chuẩn hóa sai, tin tức lệch giờ) | Cao | CEEMDAN cửa sổ trượt, backtest walk-forward, căn thời điểm công bố, test tự động |
+| Mô hình không thắng được mốc thống kê | Cao | Báo cáo trung thực; sản phẩm dùng mốc thống kê cho tới khi mô hình học máy chứng minh tốt hơn |
+| Nguồn dữ liệu thay đổi hoặc giới hạn | Trung bình | Mỗi chuỗi một nguồn chính, có nguồn đối chiếu (EIA); ghi điều khoản vào ADR |
+| Chatbot bịa số liệu hoặc bị hiểu là lời khuyên đầu tư | Trung bình | Tool use, trích nguồn, Guardrails, lưu ý bắt buộc |
+| Prompt injection qua nội dung tin tức | Trung bình | Đánh dấu tin tức là dữ liệu không tin cậy, Guardrails |
+| Chi phí Bedrock tăng do bị lạm dụng | Trung bình | Đăng nhập Cognito, giới hạn lượt gọi, cảnh báo Budgets |
+| Phạm vi phình to | Trung bình | Phân mức Must/Should/Could, đóng băng tính năng 22/11 |
+
+---
+
+## 8. Kết quả Dự kiến
+
+### Tiêu chí Thành công
+
+- Sản phẩm web chạy thật trên AWS, tự động thu thập dữ liệu và dự đoán mỗi ngày giao dịch cho 4 tài sản.
+- Web hiển thị khoảng dự đoán, xác suất tăng, quy đổi USD/VND và độ chính xác 8 tuần gần nhất.
+- Chatbot trả lời bằng tiếng Việt, con số khớp với database, lý do có trích nguồn, từ chối câu hỏi ngoài phạm vi.
+- Chi phí nằm trong khoản credit AWS.
+
+### Giá trị Dài hạn
+
+- Khung đánh giá trung thực (mốc thống kê, champion/challenger) có thể dùng lại cho các tài sản khác.
+- Pipeline dữ liệu và hạ tầng dạng code giúp mở rộng thêm tính năng dễ dàng.
+
+### Lưu ý về các thay đổi sau proposal
+
+Trong quá trình xây dựng, một số quyết định đã được điều chỉnh và ghi lại bằng ADR: nguồn giá chuyển sang một nguồn thống nhất cho mỗi chuỗi (GLD, SLV, BZ=F, CL=F, VND=X) có đối chiếu với EIA; tin tức chỉ dùng thông cáo chính thức của Fed và EIA; API key lưu trong SSM Parameter Store; bản MVP chưa dùng Knowledge Bases; sản phẩm đang dùng mốc thống kê 252 phiên vì DLinear chưa thắng mốc này trên tập validation.
