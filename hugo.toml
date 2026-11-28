@@ -21,8 +21,8 @@ home = ["HTML", "RSS", "JSON"]   # JSON để ô tìm kiếm hoạt động
   languageName = "English"
 
   [[languages.en.menu.shortcuts]]
-    name = "<i class='fab fa-aws'></i> AWS FCAJ"
-    identifier = "aws-fcaj"
+    name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+    identifier = "aws-study-group-blog"
     url = "https://awsfcaj.com/"
     weight = 10
   [[languages.en.menu.shortcuts]]
@@ -36,8 +36,8 @@ home = ["HTML", "RSS", "JSON"]   # JSON để ô tìm kiếm hoạt động
   languageName = "Tiếng Việt"
 
   [[languages.vi.menu.shortcuts]]
-    name = "<i class='fab fa-aws'></i> AWS FCAJ"
-    identifier = "aws-fcaj"
+    name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+    identifier = "aws-study-group-blog"
     url = "https://awsfcaj.com/"
     weight = 10
   [[languages.vi.menu.shortcuts]]
